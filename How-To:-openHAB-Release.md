@@ -8,9 +8,9 @@ This page will summarize the steps needed to be done, when a new openHAB version
 1. Create the archived website for the former stable version:
 
     1. Configure DNS & CloudFlare for the `v${last_stable_version}.openhab.org` domain (e.g. `v32.openhab.org`). It should point to `openhab-v{last_stable_version}.netlify.app`
-    1. On Netlify, on the main page ("Team Overview"), click the _Add new site_ button then _Import an existing project_
+    1. On Netlify, on the main page (_Team Overview_), click the _Add new site_ button then _Import an existing project_
     1. Click the _GitHub_ button, authorize Netlify on GitHub if asked
-    1. Change the organization dropdown to "openhab" and choose the _website_ repository
+    1. Change the organization dropdown to _openhab_ and choose the _website_ repository
     1. Fill out the details:
 
         * Branch to deploy: `main`
@@ -24,6 +24,7 @@ This page will summarize the steps needed to be done, when a new openHAB version
              - `OH_DOCS_VERSION`: `final-${last_stable_version}.x` (e.g. `final-3.2.x`)
     1. Click _Deploy site_
     1. While the site is deploying, click _Site settings_ then _Change site name_ and change the automatically generated name to `openhab-v{last_stable_version}`
-    1. After the site is properly built and accessible, still in _Site settings_, under _Build & Deploy_, in the _Build settings_ section, click _Edit Settings_ and choose _Stop builds_ (the archived websites will only be built on demand) then _Save_.
+    1. Back in _Site overview_: Click _Domain settings_ then _Add custom domain_ (or _Add domain alias_), type in the custom domain (`v{last_stable_version}.openhab.org`). The message will be somewhat confusing but click on `Add domain` anyway
+    1. After the site is properly built and accessible under the custom domain, still in _Site settings_, under _Build & Deploy_, in the _Build settings_ section, click _Edit Settings_ and choose _Stop builds_ (the archived websites will only be built on demand) then _Save_.
 
-1. Change the info in the frontmatter in the `download/README.md` file on the [website repository](https://github.com/openhab/website)
+1. Change the info in the frontmatter in the `download/README.md` file on the [website repository](https://github.com/openhab/website). Add the new former stable version under `previousVersions`, comment out the `currentMilestoneVersion` (as there's no current milestone just after a release), and update the stable and snapshot version numbers. That will trigger another build of the main and "next" versions of the website.
