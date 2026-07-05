@@ -13,6 +13,7 @@ This page will summarize the steps needed to be done, when a new openHAB version
     1. Change the organization dropdown to _openhab_ and choose the _website_ repository
     1. Fill out the details:
 
+        * Project name: `openhab-v${last_stable_version}`, e.g. `v51.openhab.org`
         * Branch to deploy: `main`
         * Base directory: leave blank
         * Build command: `npm run build`
@@ -23,7 +24,6 @@ This page will summarize the steps needed to be done, when a new openHAB version
              - `NODE_VERSION`: `14.15.2`
              - `OH_DOCS_VERSION`: `final-${last_stable_version}.x` (e.g. `final-3.2.x`)
     1. Click _Deploy site_
-    1. While the site is deploying, click _Site settings_ then _Change site name_ and change the automatically generated name to `openhab-v{last_stable_version}`
     1. Back in _Site overview_: Click _Domain settings_ then _Add custom domain_ (or _Add domain alias_), type in the custom domain (`v{last_stable_version}.openhab.org`). The message will be somewhat confusing but click on `Add domain` anyway
     1. After the site is properly built and accessible under the custom domain, still in _Site settings_, under _Build & Deploy_, in the _Build settings_ section, click _Edit Settings_ and choose _Stop builds_ (the archived websites will only be built on demand) then _Save_.
 
