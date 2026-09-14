@@ -28,6 +28,8 @@ This page will summarize the steps needed to be done, when a new openHAB version
     1. After the site is properly built and accessible under the custom domain, still in _Site settings_, under _Build & Deploy_, in the _Build settings_ section, click _Edit Settings_ and choose _Stop builds_ (the archived websites will only be built on demand) then _Save_.
 
 1. Change the info in the frontmatter in the `download/README.md` file on the [website repository](https://github.com/openhab/website). Add the new former stable version under `previousVersions`, comment out the `currentMilestoneVersion` (as there's no current milestone just after a release), and update the stable and snapshot version numbers. That will trigger another build of the main and "next" versions of the website.
+1. Cherry-pick the frontmatter change in the `download/README.md` file to the `v51` branch on the [website repository](https://github.com/openhab/website). REMOVE THIS STEP WITH THE 5.3 RELEASE!
+1. 5.3 RELEASE ONLY: Reconfigure www.openhab.org on Netlify to build from the main branch instead of v51 of the [website repository](https://github.com/openhab/website).
 1. Update the `/link/docs-src/x.x.x/*` redirects in the Netlify [_redirects](https://github.com/openhab/website/blob/main/.vuepress/_redirects) file to adjust to the `final(-*)` branch changes.
 
 ***
